@@ -221,6 +221,7 @@ html.locked { overflow: hidden; }
 .stage-step .offer { font-size: .98rem; margin-top: 1.7rem; padding-left: 1rem; border-left: 3px solid var(--amber); max-width: 30rem; color: rgba(250, 246, 238, .8); }
 .js .stage:not(.is-static) .stage-step:not(:first-child) .step-in > * { transition: opacity .6s, transform .9s var(--out); }
 .js .stage:not(.is-static) .stage-step:not(:first-child):not(.is-on) .step-in > * { opacity: 0; transform: translateY(34px); }
+.js .stage:not(.is-static) .stage-step:not(.is-on) .step-in { pointer-events: none; }   /* ausgeblendete Schritte fangen keine Klicks ab */
 .stage-step .step-in > :nth-child(2) { transition-delay: .06s !important; } .stage-step .step-in > :nth-child(3) { transition-delay: .12s !important; }
 
 @media (min-width: 900px) {
