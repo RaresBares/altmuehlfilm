@@ -10,7 +10,11 @@ Reine HTML/CSS-Website ohne Build-Tool, Framework, externe Schriften, CDN, Cooki
 ├── impressum.html                  Impressum (§ 5 DDG)
 ├── datenschutz.html                Datenschutzerklärung (Stand Dezember 2026)
 ├── assets/
-│   └── style.css                   Gemeinsames Stylesheet für Landingpage und Rechtstexte
+│   ├── style.css                   Gemeinsames Stylesheet für Landingpage und Rechtstexte
+│   ├── og-image.jpg                Social-Media-Vorschaubild (1200×630)
+│   └── favicon.svg                 Favicon
+├── robots.txt                      Crawler-Regeln + Sitemap-Verweis
+├── sitemap.xml                     Sitemap für Google & Co.
 ├── demos/                          Fiktive Beispielseiten (noindex)
 │   ├── gasthaus-zur-linde/         index.html + linde.css
 │   ├── haarwerk/                   index.html + haarwerk.css
@@ -44,3 +48,11 @@ Für eine eigene Domain später eine Datei `CNAME` mit dem Domainnamen hinzufüg
 - Jede Demo-Seite hat ihr eigenes Stylesheet und ist unabhängig von der Hauptseite.
 - Kontakt läuft ausschließlich über `mailto:`-Links (`altmuehlfilm@airmail.cc`). Die Demo-Seiten verwenden die nicht zustellbare Adresse `demo@altmuehlfilm.example`.
 - Ändert sich das Hosting, muss Abschnitt 3 in `datenschutz.html` angepasst werden.
+
+## SEO & Auffindbarkeit
+
+- `robots.txt` erlaubt alles und verweist auf `sitemap.xml`; die Demo-Seiten unter `demos/` sind per `noindex` ausgenommen.
+- `sitemap.xml` listet Startseite, Impressum und Datenschutz mit `<lastmod>` – nach größeren Inhaltsänderungen Datum aktualisieren.
+- Jede Seite hat `<link rel="canonical">`, Open-Graph-/Twitter-Tags und JSON-LD (`Organization` mit Angeboten, `WebSite`, `WebPage`, `FAQPage`; Unterseiten mit `BreadcrumbList`).
+- Vorschaubild für Social Media: `assets/og-image.jpg` (1200×630); Favicons: `assets/favicon.svg`, `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`.
+- FAQ-Text in `index.html` und `FAQPage`-JSON-LD müssen inhaltlich gleich bleiben (Google-Vorgabe).
