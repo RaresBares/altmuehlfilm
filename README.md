@@ -46,7 +46,7 @@ Für eine eigene Domain später eine Datei `CNAME` mit dem Domainnamen hinzufüg
 
 - Farben und Abstände der Hauptseite stehen als CSS-Variablen oben in `assets/style.css`.
 - Jede Demo-Seite hat ihr eigenes Stylesheet und ist unabhängig von der Hauptseite.
-- Kontakt läuft ausschließlich über `mailto:`-Links (`altmuehlfilm@airmail.cc`). Die Demo-Seiten verwenden die nicht zustellbare Adresse `demo@altmuehlfilm.example`.
+- Kontakt läuft ausschließlich über `mailto:`-Links (`marketing@altmuehlfilm.de`). Die Demo-Seiten verwenden die nicht zustellbare Adresse `demo@altmuehlfilm.example`.
 - Ändert sich das Hosting, muss Abschnitt 3 in `datenschutz.html` angepasst werden.
 
 ## SEO & Auffindbarkeit
@@ -56,3 +56,4 @@ Für eine eigene Domain später eine Datei `CNAME` mit dem Domainnamen hinzufüg
 - Jede Seite hat `<link rel="canonical">`, Open-Graph-/Twitter-Tags und JSON-LD (`Organization` mit Angeboten, `WebSite`, `WebPage`, `FAQPage`; Unterseiten mit `BreadcrumbList`).
 - Vorschaubild für Social Media: `assets/og-image.jpg` (1200×630); Favicons: `assets/favicon.svg`, `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`.
 - FAQ-Text in `index.html` und `FAQPage`-JSON-LD müssen inhaltlich gleich bleiben (Google-Vorgabe).
+- Abschnitt `#laufend` („Laufende Betreuung“): Website-Sorglos-Flat 15–25 €/Monat, Security-Scan-Abo 9–19 €/Monat, Video-Abo 39–59 €/Monat – als drei weitere `Offer`-Einträge im JSON-LD hinterlegt.
