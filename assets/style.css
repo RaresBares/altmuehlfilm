@@ -326,7 +326,17 @@ html:not(.js) .timecode, html:not(.js) .chapters { display: none; }
 .p3 { background: var(--amber); color: #2b1c05; } .p3 h3, .p3 .price { color: var(--green-950); }
 .p4 { background: #cfdcd2; } .p4 p { color: #33453e; }
 @media (min-width: 860px) { .panel { grid-template-columns: 1.05fr .95fr; } }
-@media (max-width: 859px) { .panel-art { order: -1; min-height: 0; height: clamp(11rem, 27svh, 17rem); } .panel-text { justify-content: flex-start; padding-top: 1.2rem; } .panel-text > p { font-size: 1.04rem; } }
+@media (max-width: 859px) {
+  .panel { min-height: 0; transform: none; }
+  .panel-art { order: -1; min-height: 0; height: clamp(6.5rem, 17svh, 11rem); }
+  .panel-text { justify-content: flex-start; padding: .9rem 1.3rem 1.2rem; }
+  .panel-text h3 { font-size: clamp(1.65rem, 1.2rem + 2vw, 2rem); }
+  .panel-text > p { font-size: 1rem; line-height: 1.5; }
+  .panel-text .price { margin: .5rem 0 .25rem; font-size: clamp(1.4rem, 1.2rem + .7vw, 1.75rem); }
+  .panel-text .price small { margin-top: .25rem; font-size: .92rem; line-height: 1.35; }
+  .panel-text .btn { margin-top: .95rem; }
+}
+@media (hover: none) { .panel { transform: none; } }
 
 /* Eine Website setzt sich zusammen */
 .build { position: relative; background: var(--green-100); }

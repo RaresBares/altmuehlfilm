@@ -73,9 +73,17 @@
   /* ---------- Kartenstapel ---------- */
   const panels = $$('.panel');
   if (panels.length) {
-    const fit = () => panels.forEach((p) => p.classList.toggle('fits', !calm && p.offsetHeight < vh - header.offsetHeight - 40));
+    const stackScale = window.matchMedia('(min-width: 860px) and (hover: hover) and (pointer: fine)');
+    const fit = () => {                                                 // Stapel nur, wenn alle Karten samt Sticky-Abstand hineinpassen
+      panels.forEach((p) => p.classList.add('fits'));
+      const ok = !calm && panels.every((p) => p.offsetHeight + (parseFloat(getComputedStyle(p).top) || 0) <= vh - 8);
+      panels.forEach((p) => { p.classList.toggle('fits', ok); if (!ok || !stackScale.matches) p.style.removeProperty('--s'); });
+    };
     fit(); window.addEventListener('resize', fit); window.addEventListener('load', fit);
-    if (!calm) jobs.push(() => panels.forEach((p, k) => { const n = panels[k + 1]; if (!n || !p.classList.contains('fits')) return; const r = n.getBoundingClientRect(), s = 1 - 0.06 * soft(1 - (r.top - 90) / (vh * 0.75)); p.style.setProperty('--s', s.toFixed(4)); }));
+    if (!calm) jobs.push(() => {
+      if (!stackScale.matches) { panels.forEach((p) => p.style.removeProperty('--s')); return; }
+      panels.forEach((p, k) => { const n = panels[k + 1]; if (!n || !p.classList.contains('fits')) return; const r = n.getBoundingClientRect(), s = 1 - 0.06 * soft(1 - (r.top - 90) / (vh * 0.75)); p.style.setProperty('--s', s.toFixed(4)); });
+    });
   }
 
   /* ---------- Website setzt sich zusammen ---------- */
