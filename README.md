@@ -1,29 +1,39 @@
 # Altmühlfilm – Website & Hosting (statische Seite)
 
-Reine HTML/CSS-Website ohne Build-Tool, Framework, externe Schriften, CDN, Cookies oder Tracking. JavaScript wird nicht verwendet.
+Statische Website aus HTML, CSS und eigenem JavaScript. Ohne Build-Tool, Framework, CDN, Cookies oder Tracking; Schriften und 3D-Renderer liegen im Repository.
 
 ## Struktur
 
 ```
 .
-├── index.html                      Landingpage „Rundum-Sorglos-Paket“
-├── impressum.html                  Impressum (§ 5 DDG)
-├── datenschutz.html                Datenschutzerklärung (Stand Dezember 2026)
+├── index.html                Startseite mit Kamerafahrt, Leistungen, Ablauf, Preis, Beispielen
+├── leistungen.html           Vier Bereiche und Preisvergleich mit Filter
+├── website-hosting.html      Website-Paket, Gastro-Paket (#gastro), Nischen-Website (#nischen)
+├── web-pentesting.html       Sicherheitscheck
+├── werbevideo.html           Werbevideos
+├── betreuung.html            Sorglos-Flat, Security-Scan-Abo, Video-Abo
+├── ablauf.html               Schritte bis zur fertigen Seite
+├── beispiele.html            Saba Oldtimers, Demo-Seiten, Videos
+├── fragen.html               Alle FAQ, einzige Seite mit FAQPage-JSON-LD
+├── kontakt.html              Über uns und Anfrage-Baukasten (öffnet eine E-Mail)
+├── impressum.html, datenschutz.html
+├── 404.html                  Fehlerseite (absolute Pfade, noindex)
 ├── assets/
-│   ├── style.css                   Gemeinsames Stylesheet für Landingpage und Rechtstexte
-│   ├── og-image.jpg                Social-Media-Vorschaubild (1200×630)
-│   └── favicon.svg                 Favicon
-├── robots.txt                      Crawler-Regeln + Sitemap-Verweis
-├── sitemap.xml                     Sitemap für Google & Co.
-├── demos/                          Fiktive Beispielseiten (noindex)
-│   ├── gasthaus-zur-linde/         index.html + linde.css
-│   ├── haarwerk/                   index.html + haarwerk.css
-│   └── elektro-hofmann/            index.html + hofmann.css
-├── .nojekyll                       GitHub Pages: Dateien unverändert ausliefern
+│   ├── style.css             Gemeinsames Stylesheet, Variablen am Anfang
+│   ├── site.js               Menü, Scroll-Effekte, Preisfilter, Anfrage-Baukasten, alte Sprungmarken
+│   ├── engine.js             3D-Renderer (WebGL2) mit Geometrie-Baukasten
+│   ├── models.js             Modelle: Kamera, Website, Schloss, Klappe, Uhrwerk
+│   ├── stage.js              Verbindet Modelle mit dem Scrollen (Kamerafahrt: SHOTS)
+│   ├── fonts/                Young Serif und Hanken Grotesk (OFL, siehe OFL.txt)
+│   ├── img/                  Standbilder der Modelle, Vorschauen der Demo-Seiten
+│   └── og-image.jpg, favicon.svg
+├── demos/                    Fiktive Beispielseiten (noindex)
+├── videos/                   Konzeptvideos mit Vorschaubildern
+├── robots.txt, sitemap.xml, CNAME, .nojekyll
 └── README.md
 ```
 
-Alle Links sind relativ, die Seite läuft daher sowohl lokal (Datei im Browser öffnen) als auch in einem Unterordner wie `https://raresbares.github.io/altmuehlfilm/`.
+Alle Links sind relativ, nur `404.html` nutzt absolute Pfade. Die Seite läuft daher sowohl lokal (Datei im Browser öffnen) als auch in einem Unterordner wie `https://raresbares.github.io/altmuehlfilm/`.
 
 ## Veröffentlichen über GitHub Pages
 
@@ -49,11 +59,26 @@ Für eine eigene Domain später eine Datei `CNAME` mit dem Domainnamen hinzufüg
 - Kontakt läuft ausschließlich über `mailto:`-Links (`marketing@altmuehlfilm.de`). Die Demo-Seiten verwenden die nicht zustellbare Adresse `demo@altmuehlfilm.example`.
 - Ändert sich das Hosting, muss Abschnitt 3 in `datenschutz.html` angepasst werden.
 
+## 3D und Animationen
+
+- Die Modelle entstehen beim Laden aus Code in `assets/models.js`, es gibt keine Modelldateien. Jedes Teil hat eine Endlage und eine Lage im zerlegten Zustand.
+- Das Scrollen steuert Kamera und Zerlegung. Die sieben Einstellungen der Startseite stehen in `assets/stage.js` im Array `SHOTS` (`a` = Bildausschnitt Desktop, `m` = Handy).
+- Auf dem Handy werden weniger Segmente gebaut. Die Auflösung ist gedeckelt und sinkt bei langsamen Geräten. Außerhalb des Bildes wird nicht gerendert.
+- Ohne WebGL2 erscheint das Standbild aus `assets/img/`. Bei „Bewegung reduzieren“ entfallen Pinning und Einblendungen. Ohne JavaScript bleiben alle Texte lesbar.
+- Wird ein Modell geändert, muss das passende Standbild in `assets/img/` neu erstellt werden.
+
+## Mehrfach gepflegte Stellen
+
+- Kopfzeile, Menü und Fußzeile stehen in jeder HTML-Datei. Änderungen dort in allen Seiten nachziehen.
+- Preise stehen auf der Startseite, auf der jeweiligen Leistungsseite, in `leistungen.html`, `fragen.html` und im JSON-LD.
+- Das Weihnachts-Special gilt bei Anfrage bis 6. Januar 2027. Danach alle Stellen anpassen: `grep -rn "6. Januar 2027\|Weihnachts-Special\|2027-01-06" *.html`
+- Alte Sprungmarken der früheren Einzelseite (`#angebot`, `#preis`, `#zusatz`, `#sicherheit`, `#laufend`, `#beispiele`, `#fragen`, `#kontakt`) gibt es weiter auf der Startseite. `#leistungen` und `#erklaert` leitet `site.js` weiter.
+
 ## SEO & Auffindbarkeit
 
 - `robots.txt` erlaubt alles und verweist auf `sitemap.xml`; die Demo-Seiten unter `demos/` sind per `noindex` ausgenommen.
-- `sitemap.xml` listet Startseite, Impressum und Datenschutz mit `<lastmod>` – nach größeren Inhaltsänderungen Datum aktualisieren.
-- Jede Seite hat `<link rel="canonical">`, Open-Graph-/Twitter-Tags und JSON-LD (`Organization` mit Angeboten, `WebSite`, `WebPage`, `FAQPage`; Unterseiten mit `BreadcrumbList`).
+- `sitemap.xml` listet alle Seiten außer `404.html` mit `<lastmod>` – nach größeren Inhaltsänderungen Datum aktualisieren.
+- Jede Seite hat `<link rel="canonical">`, Open-Graph-/Twitter-Tags und JSON-LD (Startseite: `Organization`, `WebSite`, `OfferCatalog`; Leistungsseiten: `Service` mit `Offer`; Unterseiten: `BreadcrumbList`).
 - Vorschaubild für Social Media: `assets/og-image.jpg` (1200×630); Favicons: `assets/favicon.svg`, `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`.
-- FAQ-Text in `index.html` und `FAQPage`-JSON-LD müssen inhaltlich gleich bleiben (Google-Vorgabe).
-- Abschnitt `#laufend` („Laufende Betreuung“): Website-Sorglos-Flat 15–25 €/Monat, Security-Scan-Abo 9–19 €/Monat, Video-Abo 39–59 €/Monat – als drei weitere `Offer`-Einträge im JSON-LD hinterlegt.
+- In `fragen.html` müssen sichtbarer FAQ-Text und `FAQPage`-JSON-LD Zeichen für Zeichen gleich bleiben. Andere Seiten zeigen einzelne Fragen mit demselben Text, aber ohne eigenes `FAQPage`.
+- Laufende Dienste: Website-Sorglos-Flat 15–25 €/Monat, Security-Scan-Abo 9–19 €/Monat, Video-Abo 39–59 €/Monat; beschrieben in `betreuung.html`, dort auch als `Offer` im JSON-LD.
