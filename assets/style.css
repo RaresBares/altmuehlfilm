@@ -876,3 +876,43 @@ a:hover { color: var(--amber-dark); }
   gap: .5rem;
   margin: .4rem 0 0;
 }
+
+/* Beispielvideos */
+.video-block { margin-top: clamp(2.8rem, 6vw, 4rem); }
+.video-head { max-width: 46rem; margin-bottom: 1.5rem; }
+.video-head h3 { margin-bottom: .35rem; }
+.video-head p { color: var(--muted); margin: 0; }
+.video-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  max-width: 760px;
+}
+.video-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(20, 61, 51, .06);
+}
+.video-card video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  background: var(--green-900);
+  object-fit: cover;
+}
+.video-body { padding: 1.25rem 1.4rem 1.5rem; }
+.video-body h4 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  color: var(--green);
+  margin: 0 0 .4rem;
+}
+.video-body p { margin: 0; color: var(--muted); font-size: .97rem; }
+.video-body .demo-tag { margin-bottom: .45rem; color: var(--amber-dark); font-size: .76rem; }
