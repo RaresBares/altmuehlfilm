@@ -883,6 +883,14 @@ a:hover { color: var(--amber-dark); }
 .video-head { max-width: 46rem; margin-bottom: 1.5rem; }
 .video-head h3 { margin-bottom: .35rem; }
 .video-head p { color: var(--muted); margin: 0; }
+.video-feature { max-width: 760px; margin-bottom: 1.5rem; }
+.video-feature .video-card { flex-direction: row; align-items: stretch; }
+.video-feature .video-card video { width: min(44%, 300px); flex: none; }
+.video-feature .video-body { display: flex; flex-direction: column; justify-content: center; }
+@media (max-width: 560px) {
+  .video-feature .video-card { flex-direction: column; }
+  .video-feature .video-card video { width: 100%; }
+}
 .video-grid {
   display: grid;
   gap: 1.5rem;
