@@ -422,7 +422,7 @@ void main(){
       this.canvas = canvas; this.opt = opt = opt || {}; this.small = !!opt.small; this.scale = 1;
       const gl = this.gl = canvas.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
       if (!gl) throw new Error('WebGL2 nicht verfügbar');
-      this.build = build; this.spin = 0; this.act = 0;
+      this.build = build; this.spin = 0; this.act = 0; this.ready = false;
     }
     /* Aufbau in Häppchen, damit die Seite beim Laden bedienbar bleibt */
     async init() {
@@ -431,7 +431,7 @@ void main(){
       if (par) for (let k = 0; k < 300 && !this.list.every((q) => gl.getProgramParameter(q.p, par.COMPLETION_STATUS_KHR)); k++) await new Promise((r) => setTimeout(r, 16));
       this.link(); await pause();
       AF.G.quality(this.small ? 0.62 : 1); this.model = this.build(); this.parts = this.model.parts; await pause();
-      this.upload(); await pause(); this.textures(); this.bake(); return this;
+      this.upload(); await pause(); this.textures(); this.bake(); this.ready = true; return this;
     }
     prog(vs, fs, names) {
       const gl = this.gl, p = gl.createProgram(), sh = [];
@@ -493,7 +493,7 @@ void main(){
       this.shadow = this.depthTarget(this.small ? 1024 : 2048, true);
     }
     /* Schriften im Aufdruck stehen evtl. erst später bereit */
-    reprint() { const gl = this.gl; if (this.lost) return; const old = this.tPrint, sh = this.shadow; this.textures(); gl.deleteTexture(old); gl.deleteTexture(sh.t); gl.deleteFramebuffer(sh.f); }
+    reprint() { const gl = this.gl; if (this.lost || !this.ready) return; const old = this.tPrint, sh = this.shadow; this.textures(); gl.deleteTexture(old); gl.deleteTexture(sh.t); gl.deleteFramebuffer(sh.f); }
 
     /* Lage aller Teile für einen Zustand berechnen.
        open: Funktion(part) → 0…1, light: Funktion(part) → 0…1 */

@@ -33,7 +33,7 @@
       } catch (e) { st = null; fail(e); }
     }
     function frame(now) {
-      raf = 0; if (!st || !seen || document.hidden) { last = 0; return; }
+      raf = 0; if (!st || !st.ready || !seen || document.hidden) { last = 0; return; }
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
       if (last && !calm) { slow = slow * 0.92 + (now - last) * 0.08; if (++frames > 50 && slow > 26 && st.scale > 0.6) { st.scale *= 0.82; frames = 0; slow = 16; } }   // zu langsam? Auflösung senken
       last = now;

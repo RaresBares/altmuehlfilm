@@ -148,12 +148,28 @@
   /* ---------- Videos: immer nur eines mit Ton ---------- */
   const vids = $$('video'); vids.forEach((v) => v.addEventListener('play', () => vids.forEach((o) => { if (o !== v) o.pause(); })));
 
+  /* ---------- Videostil wählen: drei Optionen ---------- */
+  const stil = $('[data-stilwahl]');
+  if (stil) {
+    const radios = $$('input[name="videostil"]', stil), panels = $$('.stil-panel', stil), say = $('[data-stil-status]', stil);
+    const namen = { animiert: 'Animiert', realistisch: 'Realistisch', material: 'Echtes Material' };
+    const waehle = (wert) => {
+      panels.forEach((p) => { const on = p.dataset.stil === wert; p.classList.toggle('is-active', on); p.hidden = !on; if (!on) $$('video', p).forEach((v) => v.pause()); });
+      if (say) say.textContent = 'Gewählter Stil: ' + (namen[wert] || wert);
+    };
+    radios.forEach((r) => r.addEventListener('change', () => { if (r.checked) waehle(r.value); }));
+    const vor = radios.find((r) => r.checked) || radios[0]; if (vor) { vor.checked = true; waehle(vor.value); }
+  }
+
   /* ---------- Anfrage-Helfer: baut nur einen mailto-Link, überträgt nichts ---------- */
   const comp = $('.composer');
   if (comp) {
+    const stile = { animiert: 'Animiert (flache Illustration)', realistisch: 'Realistisch (KI-generiert)', material: 'Echtes Material (Fotos und Aufnahmen)' };
+    const stilWahl = new URLSearchParams(location.search).get('video'), stilText = stile[stilWahl] || '';
+    if (stilText) { const box = $$('input[name="thema"]', comp).find((i) => i.value === 'Werbevideo'); if (box) box.checked = true; const note = $('.stil-note', comp); if (note) { $('b', note).textContent = stilText; note.hidden = false; } }
     const link = $('.composer .btn'), make = () => {
       const want = $$('input[name="thema"]:checked', comp).map((i) => i.value), site = $('input[name="seite"]:checked', comp), v = (id) => $('#' + id).value.trim();
-      const L = ['Guten Tag,', '', 'ich interessiere mich für: ' + (want.join(', ') || '…'), '', 'Betrieb: ' + v('f-betrieb'), 'Ort: ' + v('f-ort'), 'Aktuelle Website: ' + (site ? site.value : ''), '', 'Kurz zu meinem Betrieb: ', '', 'Viele Grüße'];
+      const L = ['Guten Tag,', '', 'ich interessiere mich für: ' + (want.join(', ') || '…'), '', ...(stilText ? ['Gewünschter Videostil: ' + stilText, ''] : []), 'Betrieb: ' + v('f-betrieb'), 'Ort: ' + v('f-ort'), 'Aktuelle Website: ' + (site ? site.value : ''), '', 'Kurz zu meinem Betrieb: ', '', 'Viele Grüße'];
       link.href = 'mailto:marketing@altmuehlfilm.de?subject=' + encodeURIComponent('Anfrage' + (v('f-betrieb') ? ' – ' + v('f-betrieb') : '')) + '&body=' + encodeURIComponent(L.join('\r\n'));
     };
     comp.addEventListener('input', make); comp.addEventListener('submit', (e) => { e.preventDefault(); make(); location.href = link.href; }); make();
