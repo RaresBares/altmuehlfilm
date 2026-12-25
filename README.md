@@ -10,12 +10,12 @@ Statische Website aus HTML, CSS und eigenem JavaScript. Ohne Build-Tool, Framewo
 ├── leistungen.html           Vier Bereiche und Preisvergleich mit Filter
 ├── website-hosting.html      Website-Paket, Gastro-Paket (#gastro), Nischen-Website (#nischen)
 ├── web-pentesting.html       Sicherheitscheck
-├── werbevideo.html           Werbevideos
+├── werbevideo.html           Werbevideos mit Drei-Stile-Auswahl
 ├── betreuung.html            Sorglos-Flat, Security-Scan-Abo, Video-Abo
 ├── ablauf.html               Schritte bis zur fertigen Seite
 ├── beispiele.html            Saba Oldtimers, Demo-Seiten, Videos
 ├── fragen.html               Alle FAQ, einzige Seite mit FAQPage-JSON-LD
-├── kontakt.html              Über uns und Anfrage-Baukasten (öffnet eine E-Mail)
+├── kontakt.html              Über uns und Anfrage-Baukasten (öffnet eine E-Mail, übernimmt ?video=<stil>)
 ├── impressum.html, datenschutz.html
 ├── 404.html                  Fehlerseite (absolute Pfade, noindex)
 ├── assets/
@@ -28,7 +28,7 @@ Statische Website aus HTML, CSS und eigenem JavaScript. Ohne Build-Tool, Framewo
 │   ├── img/                  Standbilder der Modelle, Vorschauen der Demo-Seiten
 │   └── og-image.jpg, favicon.svg
 ├── demos/                    Fiktive Beispielseiten (noindex)
-├── videos/                   Konzeptvideos mit Vorschaubildern
+├── videos/                   Konzeptvideos mit Vorschaubildern (u. a. animiert-brezel.mp4)
 ├── robots.txt, sitemap.xml, CNAME, .nojekyll
 └── README.md
 ```
@@ -72,6 +72,7 @@ Für eine eigene Domain später eine Datei `CNAME` mit dem Domainnamen hinzufüg
 - Kopfzeile, Menü und Fußzeile stehen in jeder HTML-Datei. Änderungen dort in allen Seiten nachziehen.
 - Preise stehen auf der Startseite, auf der jeweiligen Leistungsseite, in `leistungen.html`, `fragen.html` und im JSON-LD.
 - Das Weihnachts-Special gilt bei Anfrage bis 6. Januar 2027. Danach alle Stellen anpassen: `grep -rn "6. Januar 2027\|Weihnachts-Special\|2027-01-06" *.html`
+- Videostile: Die drei Optionen (Animiert, Realistisch, Echtes Material) stehen auf `werbevideo.html`; dasselbe Video steht auf `beispiele.html` und in der Galerie auf `index.html`. Ein neues Video an allen drei Stellen, im JSON-LD (`VideoObject`), in `sitemap.xml` und im Kontakt-Helfer in `site.js` nachtragen.
 - Alte Sprungmarken der früheren Einzelseite (`#angebot`, `#preis`, `#zusatz`, `#sicherheit`, `#laufend`, `#beispiele`, `#fragen`, `#kontakt`) gibt es weiter auf der Startseite. `#leistungen` und `#erklaert` leitet `site.js` weiter.
 
 ## SEO & Auffindbarkeit
